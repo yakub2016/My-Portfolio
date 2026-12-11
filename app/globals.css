@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+/* Monochrome: black, white and gray only. No accent hues, no gradients. */
+@theme {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-ink-950: #0a0a0a;
+  --color-ink-900: #121212;
+  --color-ink-800: #1c1c1c;
+
+  /* The one accent colour: blue. Everything else is black, white and gray. */
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-marquee-rev: marquee-rev 32s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-beam-x: beam-x 2.4s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes marquee-rev {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes beam-x {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(300%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-ink-950);
+    color-scheme: dark;
+  }
+  body {
+    @apply font-sans text-neutral-300 antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: rgb(59 130 246 / 0.4);
+    color: #ffffff;
+  }
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+/* Frosted panel: a light gray tint, a thin edge and a soft shadow. */
+@utility glass {
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 10px 30px -12px rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Sweeping light across a button or card on hover. Add `shine` to the element. */
+@utility shine {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.3) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  &:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Custom cursor: only shown on fine pointers (see components/Cursor.tsx). */
+.cursor-ring,
+.cursor-dot {
+  display: none;
+}
+.has-cursor .cursor-ring,
+.has-cursor .cursor-dot {
+  display: block;
+}
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+
+/* ---------- Light theme (black and white) ----------
+   Remaps the dark-theme Tailwind classes when <html class="light"> is set. */
+.light {
+  color-scheme: light;
+  background: #ffffff;
+}
+.light body {
+  background: #ffffff;
+  color: #404040;
+}
+.light .text-white { color: #0a0a0a; }
+.light .text-neutral-100,
+.light .text-neutral-200,
+.light .text-neutral-300 { color: #262626; }
+.light .text-neutral-400,
+.light .text-neutral-500 { color: #525252; }
+.light .text-neutral-600 { color: #737373; }
+.light .text-ink-950 { color: #ffffff; }
+.light .text-black { color: #ffffff; }
+.light .text-primary-200,
+.light .text-primary-300,
+.light .text-primary-400 { color: #2563eb; }
+.light .bg-primary-500 { background-color: #2563eb; }
+.light .bg-ink-950 { background-color: #ffffff; }
+.light .bg-ink-900 { background-color: #ffffff; }
+.light .bg-ink-900\/80,
+.light .bg-ink-900\/90 { background-color: rgb(255 255 255 / 0.92); }
+.light .ring-ink-950 { --tw-ring-color: #ffffff; }
+.light .bg-white { background-color: #0a0a0a; }
+.light .hover\:bg-neutral-200:hover { background-color: #262626; }
+.light [class*="bg-white/"] { background-color: rgb(10 10 10 / 0.05); }
+.light .glass {
+  background: rgb(10 10 10 / 0.03);
+  border-color: rgb(10 10 10 / 0.1);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 12px 30px -14px rgb(0 0 0 / 0.15);
+}
+.light [class*="border-white/"] { border-color: rgb(10 10 10 / 0.12); }
+.light [class*="ring-white/"] { --tw-ring-color: rgb(10 10 10 / 0.12); }
+.light [class*="text-stroke"] { -webkit-text-stroke-color: rgb(10 10 10 / 0.4); }
+.light .bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(10 10 10 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 10 10 / 0.05) 1px, transparent 1px);
+}
+.light .vignette { background: none; }
+.light ::selection { background: rgb(10 10 10 / 0.15); color: #0a0a0a; }
+
+/* ---------- Theme switch: circular reveal from the click point ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Avatar VFX ---------- */
+@keyframes vfx-scan {
+  0% { top: 0; opacity: 0; }
+  10%, 90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+.vfx-scan {
+  top: 0;
+  animation: vfx-scan 3.6s ease-in-out infinite;
+}
+.vfx-lines {
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, rgb(59 130 246 / 0.14) 3px 4px);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+@keyframes vfx-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(-260px); opacity: 0; }
+}
+.vfx-particle {
+  animation: vfx-rise linear infinite;
+  box-shadow: 0 0 8px rgb(59 130 246 / 0.9);
+}
+@keyframes vfx-aura {
+  0%, 100% { opacity: 0.35; transform: scale(0.96); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+.vfx-aura {
+  animation: vfx-aura 4s ease-in-out infinite;
+}
+@keyframes vfx-edge {
+  0%, 100% { box-shadow: 0 0 12px 0 rgb(59 130 246 / 0.4); }
+  50% { box-shadow: 0 0 30px 4px rgb(59 130 246 / 0.85); }
+}
+.vfx-edge {
+  animation: vfx-edge 3s ease-in-out infinite;
+}
+.vfx-photo img {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s;
+}
+.vfx-photo:hover img {
+  transform: scale(1.06);
+  filter: saturate(1.15) contrast(1.05);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vfx-scan, .vfx-particle, .vfx-aura, .vfx-edge { animation: none; }
+}
+
+/* ---------- Integration illustrations ---------- */
+@keyframes flow-dash {
+  to { stroke-dashoffset: -20; }
+}
+.flow {
+  stroke-dasharray: 4 6;
+  animation: flow-dash 1.2s linear infinite;
+}
+.group:hover .flow {
+  animation-duration: 0.6s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow { animation: none; }
+}
