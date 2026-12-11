@@ -1,0 +1,78 @@
+<!-- EmailJS template body (Content tab, HTML mode).
+     Variables are filled in by lib/emailjs.ts: from_name, from_email, reply_to, phone, message, time. -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New portfolio message</title>
+</head>
+<body style="margin:0;padding:0;background:#f4f4f5;font-family:Arial,Helvetica,sans-serif;color:#171717;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5;padding:32px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e4e4e7;">
+
+          <!-- header -->
+          <tr>
+            <td style="background:#0a0a0a;padding:28px 32px;">
+              <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#60a5fa;">Portfolio</div>
+              <div style="margin-top:8px;font-size:22px;font-weight:600;color:#ffffff;">New message from {{from_name}}</div>
+            </td>
+          </tr>
+
+          <!-- details -->
+          <tr>
+            <td style="padding:28px 32px 8px 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;">
+                <tr>
+                  <td style="padding:10px 0;width:90px;color:#71717a;border-bottom:1px solid #f0f0f2;">Name</td>
+                  <td style="padding:10px 0;color:#171717;font-weight:600;border-bottom:1px solid #f0f0f2;">{{from_name}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 0;color:#71717a;border-bottom:1px solid #f0f0f2;">Email</td>
+                  <td style="padding:10px 0;border-bottom:1px solid #f0f0f2;"><a href="mailto:{{from_email}}" style="color:#2563eb;text-decoration:none;">{{from_email}}</a></td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 0;color:#71717a;border-bottom:1px solid #f0f0f2;">Phone</td>
+                  <td style="padding:10px 0;color:#171717;border-bottom:1px solid #f0f0f2;">{{phone}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 0;color:#71717a;">Received</td>
+                  <td style="padding:10px 0;color:#171717;">{{time}} IST</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- message -->
+          <tr>
+            <td style="padding:12px 32px 28px 32px;">
+              <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#71717a;margin-bottom:10px;">Message</div>
+              <div style="background:#fafafa;border:1px solid #e4e4e7;border-left:3px solid #3b82f6;border-radius:10px;padding:18px 20px;font-size:15px;line-height:1.6;color:#262626;white-space:pre-wrap;">{{message}}</div>
+            </td>
+          </tr>
+
+          <!-- call to action -->
+          <tr>
+            <td style="padding:0 32px 32px 32px;">
+              <a href="mailto:{{reply_to}}?subject=Re:%20your%20message%20on%20my%20portfolio"
+                 style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:12px 22px;border-radius:999px;">
+                Reply to {{from_name}}
+              </a>
+            </td>
+          </tr>
+
+          <!-- footer -->
+          <tr>
+            <td style="background:#fafafa;border-top:1px solid #e4e4e7;padding:16px 32px;font-size:12px;color:#71717a;">
+              Sent from the contact form on your portfolio.
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
