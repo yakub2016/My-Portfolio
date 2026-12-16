@@ -8,10 +8,10 @@ import { profile, skillGroups } from "./data";
 
 export const siteUrl = "https://yakub-moodu.vercel.app";
 
-export const seoTitle = "Yakub Moodu · Full-Stack Developer in Hyderabad, India";
+export const seoTitle = "Yakub Moodu · Node.js & Full-Stack Developer in Hyderabad, India";
 
 export const seoDescription =
-  "Yakub Moodu, Full-Stack Developer in Hyderabad, India. Building web apps and REST APIs with Node.js, Express.js, React.js and TypeScript, deployed on AWS.";
+  "Yakub Moodu, Node.js and full-stack developer in Hyderabad, India. REST APIs, Razorpay payments and AWS with Node.js, Express.js and React.js.";
 
 export const seoKeywords = [
   "Yakub Moodu",
