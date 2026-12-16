@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Poppins } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
 import { profile } from "@/lib/data";
+import { seoDescription, seoKeywords, seoTitle, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const heading = Bricolage_Grotesque({
@@ -17,13 +18,39 @@ const body = Poppins({
   display: "swap",
 });
 
+const avatar = `https://github.com/${profile.github}.png?size=460`;
+
 export const metadata: Metadata = {
-  title: `${profile.name} · ${profile.role}`,
-  description: profile.tagline,
+  metadataBase: new URL(siteUrl),
+  title: seoTitle,
+  description: seoDescription,
+  keywords: seoKeywords,
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
   openGraph: {
-    title: `${profile.name} · ${profile.role}`,
-    description: profile.tagline,
-    images: [`https://github.com/${profile.github}.png?size=460`],
+    type: "profile",
+    url: siteUrl,
+    siteName: `${profile.name} · Portfolio`,
+    title: seoTitle,
+    description: seoDescription,
+    locale: "en_IN",
+    images: [{ url: avatar, width: 460, height: 460, alt: `${profile.name}, Full-Stack Developer` }],
+    firstName: profile.firstName,
+    lastName: "Moodu",
+    username: profile.github,
+  },
+  twitter: {
+    card: "summary",
+    title: seoTitle,
+    description: seoDescription,
+    images: [avatar],
+    creator: "@MoodYakub",
   },
   icons: { icon: `https://github.com/${profile.github}.png?size=64` },
 };

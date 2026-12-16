@@ -15,6 +15,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ChatBot from "@/components/ChatBot";
 import { getUser } from "@/lib/github";
+import { jsonLd } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -23,6 +24,11 @@ export default async function Home() {
 
   return (
     <Providers>
+      {/* Structured data (Person, WebSite, ProfilePage). "<" is escaped so the JSON can't break out of the script tag. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()).replace(/</g, "\\u003c") }}
+      />
       <GsapSetup />
       <Loader />
       <Cursor />

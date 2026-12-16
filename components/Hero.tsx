@@ -117,7 +117,7 @@ function Photo({ src, tilt }: { src: string; tilt: React.RefObject<HTMLDivElemen
           <div className="vfx-photo relative h-full w-full overflow-hidden rounded-full bg-ink-900">
             <Image
               src={src}
-              alt={profile.name}
+              alt={`${profile.name}, ${profile.role} in Hyderabad`}
               fill
               sizes="(max-width: 640px) 180px, 300px"
               className="object-cover"
@@ -236,6 +236,13 @@ export default function Hero({ user }: { user: GitHubUser }) {
               </span>
             </span>
           </h1>
+
+          {/* Plain-text summary for search engines and screen readers. Not visible on screen. */}
+          <p className="sr-only">
+            Yakub Moodu is a Full-Stack Developer based in Hyderabad, Telangana, India. He builds modern web applications
+            and backend systems with Node.js, Express.js, React.js and TypeScript, including REST API development,
+            database management, authentication, and deployment on AWS.
+          </p>
 
           <p className="hero-fade mt-6 text-lg text-neutral-400 sm:text-xl">
             <RoleRotator /> <span className="text-neutral-500">at</span>{" "}
